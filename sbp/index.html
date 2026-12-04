@@ -733,25 +733,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   font-size:12.5px;font-weight:600;
 }
 
-/* ── STATION 7: MOTIVATION ── */
-.mot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
-.poster{
-  border:2px dashed var(--accent);border-radius:18px;padding:22px;
-  background:linear-gradient(160deg,var(--bg-warm),var(--card));text-align:center;
-}
-.poster-num{font-family:var(--font-serif);font-size:52px;font-weight:700;color:var(--accent);line-height:1}
-.mot-cards{display:grid;gap:12px}
-.mot-item{
-  border:1px solid var(--border-light);border-radius:14px;padding:15px 18px;background:var(--bg);
-  display:flex;gap:12px;align-items:flex-start;
-}
-.mot-ico{font-size:22px;line-height:1}
-.bank-bar-wrap{margin-top:18px;border:1px solid var(--border-light);border-radius:14px;padding:18px;background:var(--bg)}
-.bbar{height:22px;border-radius:99px;background:var(--border-light);overflow:hidden;display:flex;margin:10px 0}
-.bbar-sbp{background:var(--ok);transition:width .6s var(--ease)}
-.bbar-other{background:#94a3b8;transition:width .6s var(--ease)}
-
-/* ── STATION 8: CHECKLIST & QUIZ & CERT ── */
+/* ── STATION 7: CHECKLIST & QUIZ & CERT ── */
 .chk-list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
 .chk-item{
   border:1px solid var(--border-light);border-radius:13px;padding:13px 16px;
@@ -796,7 +778,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:150}
 
 @media (max-width:960px){
-  .hero-grid,.wrap,.script-stage,.sim-grid,.mot-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.wrap,.script-stage,.sim-grid{grid-template-columns:minmax(0,1fr)}
   .side{position:static;padding:12px}
   .nav-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .nav-list::-webkit-scrollbar{display:none}
@@ -852,7 +834,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     <span class="top-sub">Скрипты оплаты по СБП · Розничные салоны</span>
     <span class="spacer"></span>
     <div class="top-prog">
-      <span id="topProgTxt">0 / 8 станций</span>
+      <span id="topProgTxt">0 / 7 станций</span>
       <span class="top-bar"><i id="topProgBar"></i></span>
     </div>
   </div>
@@ -877,7 +859,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       </div>
 
       <div class="hero-stats">
-        <div class="hstat"><b>8</b><span>Интерактивных станций</span></div>
+        <div class="hstat"><b>7</b><span>Интерактивных станций</span></div>
         <div class="hstat"><b>6</b><span>Сценариев на кассе</span></div>
         <div class="hstat"><b>9</b><span>Возражений в ролевом чате</span></div>
         <div class="hstat"><b id="heroPct">0%</b><span>Личный прогресс</span></div>
@@ -1206,62 +1188,13 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
       <div class="st-footer">
         <button class="btn ghost" data-go="4">← Возражения</button>
-        <button class="btn" data-go="6">Мотивация и цели салона →</button>
+        <button class="btn" data-go="6">Чек-лист и итоговый тест →</button>
       </div>
     </section>
 
     <!-- STATION 7 -->
     <section class="station" id="st-6">
-      <div class="st-eyebrow">Раздел 6 · Прозрачные показатели</div>
-      <h2>Мотивация: <em>цель в штуках и контроль качества</em></h2>
-      <p class="st-lead">Рассчитайте дневную цель в штуках для своего салона: 4–5% от среднего числа чеков — понятный ориентир на смену, который можно повесить в подсобке.</p>
-
-      <div class="mot-grid">
-        <div>
-          <div class="poster">
-            <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Плакат в подсобку · <span id="motBrand">Пламенея</span></div>
-            <div style="margin:12px 0 4px;font-size:13px;color:var(--ink-mid)">Среднее число чеков в день: <b id="mChecksOut">60</b></div>
-            <input type="range" id="mChecks" min="10" max="150" step="2" value="60" style="max-width:300px;margin-bottom:14px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div style="background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--border-light)">
-                <div style="font-size:11px;color:var(--muted);font-weight:700">БАЗОВЫЙ (3%)</div>
-                <div class="poster-num" id="mBase">2</div>
-                <div style="font-size:11px;color:var(--ink-soft)">оплат СБП в день</div>
-              </div>
-              <div style="background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--accent)">
-                <div style="font-size:11px;color:var(--accent);font-weight:700">ЦЕЛЬ (4–5%)</div>
-                <div class="poster-num" id="mTarget">3</div>
-                <div style="font-size:11px;color:var(--ink-soft)">оплат СБП в день</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bank-bar-wrap">
-            <div style="font-size:13px;font-weight:700;color:var(--ink)">Учёт по отчёту банка (QR ≠ СБП)</div>
-            <p style="font-size:12.5px;color:var(--ink-soft);margin-top:4px">При расчёте показателей учитываются <b>только операции, фактически проведённые через СБП</b> по отчёту банка, а не все оплаты по единому QR-коду.</p>
-            <div class="bbar">
-              <div class="bbar-sbp" style="width:64%" title="СБП — идёт в зачёт"></div>
-              <div class="bbar-other" style="width:36%" title="SberPay и другие QR-сервисы — не СБП"></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600">
-              <span style="color:var(--ok)">● СБП (идёт в зачёт плана)</span>
-              <span style="color:var(--muted)">● Прочие способы по УПК (не СБП)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mot-cards" id="motCards"></div>
-      </div>
-
-      <div class="st-footer">
-        <button class="btn ghost" data-go="5">← Табу на кассе</button>
-        <button class="btn" data-go="7">Чек-лист и итоговый тест →</button>
-      </div>
-    </section>
-
-    <!-- STATION 8 -->
-    <section class="station" id="st-7">
-      <div class="st-eyebrow">Раздел 7 · Готовность салона и аттестация</div>
+      <div class="st-eyebrow">Раздел 6 · Готовность салона и аттестация</div>
       <h2>Чек-лист салона и <em>итоговый тест</em></h2>
       <p class="st-lead">Отметьте готовность вашего салона к работе с СБП (можно скопировать готовый отчёт в чат) и сдайте итоговый тест — порог 80% открывает именной сертификат.</p>
 
@@ -1309,7 +1242,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       </div>
 
       <div class="st-footer">
-        <button class="btn ghost" data-go="6">← Мотивация</button>
+        <button class="btn ghost" data-go="5">← Табу на кассе</button>
         <button class="btn ok" id="finishBtn">✓ Завершить курс</button>
       </div>
     </section>
@@ -1368,8 +1301,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     { id: 3, title: 'Симулятор QR → СБП' },
     { id: 4, title: 'Возражения и чат' },
     { id: 5, title: 'Чего не говорить' },
-    { id: 6, title: 'Мотивация и учёт' },
-    { id: 7, title: 'Чек-лист и тест' }
+    { id: 6, title: 'Чек-лист и тест' }
   ];
 
   const PRINCIPLES = [
@@ -1551,15 +1483,6 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     { bad: 'Обещания, которых нет: «скидка», «бонус»', why: 'Обещать выгоду, которую компания официально не вводила — прямой обман покупателя и конфликт на кассе.', fix: 'Не придумываем несуществующие акции — предлагаем только реальное удобство и скорость оплаты.' }
   ];
 
-  const MOTIVATION = [
-    { ico: '🎯', t: 'Цель в штуках, а не в процентах', p: 'Для каждого салона считается «сколько оплат через СБП в день» = 4–5% от среднего числа чеков. Лист с целью вешается в подсобке.' },
-    { ico: '🏦', t: 'Учёт только реального СБП', p: 'При расчёте показателей учитываем только операции, фактически проведённые через СБП (по отчёту банка), а не все оплаты по QR-коду.' },
-    { ico: '📊', t: 'Еженедельный рейтинг по понедельникам', p: 'Рассылка рейтинга салонов по доле СБП в общий чат каждый понедельник.' },
-    { ico: '🏆', t: 'Конкурс ноябрь–декабрь', p: 'Приз предусмотрен и салону-лидеру, и салону с наибольшим приростом (чтобы у «нулевых» тоже был шанс победить).' },
-    { ico: '💎', t: 'Бонус к премии по порогам', p: 'Надбавка к премии при достижении порога по салону: например, 3% — базовый, 5% — повышенный.' },
-    { ico: '🕵️', t: 'Контроль качества без давления', p: 'Тайный покупатель или выборочные проверки — чтобы мотивация стимулировала сервис, а не превращалась в давление на покупателя.' }
-  ];
-
   const CHECKLIST = [
     'СБП подключён и работает на каждой кассе (в первую очередь «Цитрон», МЮЗ «Жар-Птица», МЮЗ «Океанис»).',
     'На кассе доступен универсальный QR-код (УПК); проверено, что среди способов оплаты есть СБП.',
@@ -1643,7 +1566,6 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     $('#recBrand').textContent = info.merchant.toUpperCase();
     $('#recItem').textContent = info.item;
     $('#recAmt').textContent = info.amtFull;
-    $('#motBrand').textContent = info.name;
     $('#certBrand').textContent = info.upper + ' · СТАНДАРТ СБП';
     $$('#brandPills .bpill').forEach(btn => btn.classList.toggle('on', btn.dataset.b === b));
     renderScript();
@@ -1959,18 +1881,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       <div class="taboo-fix">✓ Как правильно: ${t.fix}</div>
     </div>`).join('');
 
-  // Station 7: Motivation
-  $('#motCards').innerHTML = MOTIVATION.map(m => `
-    <div class="mot-item"><span class="mot-ico">${m.ico}</span><div><b style="font-size:14px;display:block;margin-bottom:3px">${m.t}</b><span style="font-size:13px;color:var(--ink-mid)">${m.p}</span></div></div>`).join('');
-  function updateMot(){
-    const c = +$('#mChecks').value;
-    $('#mChecksOut').textContent = c;
-    $('#mBase').textContent = Math.max(1, Math.round(c * 0.03));
-    $('#mTarget').textContent = Math.max(1, Math.round(c * 0.045));
-  }
-  $('#mChecks').addEventListener('input', updateMot); updateMot();
-
-  // Station 8: Checklist + Quiz + Cert + Confetti
+  // Station 7: Checklist + Quiz + Cert + Confetti
   function renderChecklist(){
     $('#chkList').innerHTML = CHECKLIST.map((txt,i) => `
       <div class="chk-item ${st.chk[i]?'checked':''}" data-ci="${i}">
@@ -1997,7 +1908,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     if (qIdx >= QUIZ.length){
       const pct = Math.round(qScore / QUIZ.length * 100);
       const pass = pct >= 80;
-      st.score = pct; if (pass) st.done[7] = true; save(); renderNav();
+      st.score = pct; if (pass) st.done[6] = true; save(); renderNav();
       box.innerHTML = `<div style="padding:10px 0">
         <div style="font-size:24px;font-weight:700;color:${pass?'var(--ok)':'var(--bad)'}">${pass?'🎉 Аттестация пройдена!':'Попробуйте ещё раз'} · ${qScore} / ${QUIZ.length} (${pct}%)</div>
         <p style="font-size:13.5px;margin-top:6px">${pass?'Отличный результат! Именной сертификат открыт ниже.':'Для получения сертификата нужно набрать не менее 80% (8 правильных ответов).'}</p>
@@ -2030,7 +1941,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   }
   $('#quizRestart').onclick = () => { qIdx = 0; qScore = 0; $('#certBox').hidden = true; renderQuiz(); };
   $('#finishBtn').onclick = () => {
-    st.done[7] = true; save(); renderNav();
+    st.done[6] = true; save(); renderNav();
     toast('Прогресс обучения СБП сохранён!');
     if (st.score >= 80) launchConfetti();
   };
@@ -2072,7 +1983,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   }
   applyBrand(st.brand);
   renderNav();
-  goStation(st.cur || 0, true);
+  goStation(Math.min(st.cur || 0, STATIONS.length - 1), true);
 })();
 </script>
 </body>
